@@ -6,6 +6,8 @@ import com.mahmudalam.jobportal.spring_boot_job_portal_app.interfaces.SearchRepo
 import com.mahmudalam.jobportal.spring_boot_job_portal_app.model.JobPostModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
@@ -39,7 +41,7 @@ public class JobPostController {
     }
 
     @PostMapping("/create-job-post")
-    public JobPostModel createJobPost(@RequestBody JobPostModel job_post){
+    public JobPostModel createJobPost(@Valid @RequestBody JobPostModel job_post){
         return repo.save(job_post);
     }
 }
