@@ -3,15 +3,22 @@ package com.mahmudalam.jobportal.spring_boot_job_portal_app.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
 import java.util.Arrays;
 
 @Document(collection = "job_posts")
 public class JobPostModel {
     @Id
     private String id;
+    @NotBlank(message = "Job profile must not be blank")
     private String profile;
+    @NotBlank(message = "Job description must not be blank")
     private String desc;
+    @Min(value = 0, message = "Experience must not be negative")
     private int exp;
+    @NotEmpty(message = "At least one technology is required")
     private String[] techs;
 
     public JobPostModel() {
